@@ -1,224 +1,221 @@
-# ☁️ 구르미 (Gurumi Rover)
-<img width="200" height="191" alt="구루미사진02" src="https://github.com/user-attachments/assets/e457185f-40f3-4f22-baca-09668b881189" />
-<img width="200" height="191" alt="구루미사진01" src="https://github.com/user-attachments/assets/2895c997-5587-4319-8e5d-40475935f619" />
-<img width="200" height="191" alt="구루미사진00" src="https://github.com/user-attachments/assets/7dd6b039-9bf0-4f99-a960-1faf3317d746" />
+# ☁️ Gurumi Rover
 
+<img width="200" height="191" alt="Gurumi Photo 02" src="https://github.com/user-attachments/assets/e457185f-40f3-4f22-baca-09668b881189" />
+<img width="200" height="191" alt="Gurumi Photo 01" src="https://github.com/user-attachments/assets/2895c997-5587-4319-8e5d-40475935f619" />
+<img width="200" height="191" alt="Gurumi Photo 00" src="https://github.com/user-attachments/assets/7dd6b039-9bf0-4f99-a960-1faf3317d746" />
 
+**A small tracked rover project for simulation, robot control, computer vision, and Physical AI**
 
+Gurumi is a small tracked rover project that you build yourself. It combines hardware construction with a web-based 3D simulator. Its goal is to enable step-by-step development of robot control with a keyboard, block coding, or a smartphone, as well as camera-based object recognition and autonomous navigation.
 
-**작은 무한궤도 로버에서 시작하는 시뮬레이션 · 로봇 제어 · 컴퓨터 비전 · Physical AI 프로젝트**
-
-구르미(Gurumi)는 직접 제작하는 소형 무한궤도 로버 프로젝트입니다. 하드웨어 제작과 웹 기반 3D 시뮬레이션을 함께 개발하며, 키보드·블록코딩·스마트폰을 이용한 로봇 제어부터 카메라 기반 객체 인식과 자율주행까지 단계적으로 구현하는 것을 목표로 합니다.
-
-현재 웹 시뮬레이터와 기본 하드웨어 설계를 진행하고 있습니다. PCB 제작 및 실물 조립을 준비하고 있으며, 최종적으로는 주변 환경을 인식하고 스스로 판단하여 움직이는 **Physical AI 로버**를 만드는 것이 목표입니다.
+We are currently developing a web simulator and basic hardware design. PCB manufacturing and physical assembly are being prepared. The final goal is to build a **Physical AI rover** that can recognize its surroundings, make decisions, and move independently.
 
 ---
 
-## 🚀 프로젝트 소개
+## 🚀 Project Overview
 
-구르미는 단순히 움직이는 로봇을 만드는 데서 끝나지 않습니다.
+Gurumi is not just a project for building a robot that moves.
 
-로봇의 하드웨어, 센서, 모터 제어, 3D 시뮬레이션, 프로그래밍 환경을 하나의 프로젝트로 연결하여 로봇이 어떻게 움직이고, 주변 환경을 어떻게 인식하며, 어떻게 자율적으로 행동할 수 있는지 직접 실험하고 구현합니다.
+It connects the rover's hardware, sensors, motor control, 3D simulation, and programming environment in one project. This makes it possible to experiment directly with how the robot moves, recognizes its surroundings, and behaves autonomously.
 
-먼저 웹 브라우저에서 가상의 구르미를 조종할 수 있도록 개발하고 있으며, 이를 바탕으로 실제 하드웨어와 연결하고 지능적인 주행 기능을 확장해 나갈 계획입니다.
+The project is first being developed as a way to control a virtual Gurumi from a web browser. It will then be connected to real hardware and expanded with intelligent driving features.
 
-### 🎮 구르미 시뮬레이터 체험하기
+### 🎮 Try the Gurumi Simulators
 
-세 가지 웹 시뮬레이터를 통해 구르미를 서로 다른 방식으로 조종할 수 있습니다.
+You can control Gurumi through three different web simulators.
 
-| 조종 방식 | 설명 | 바로 실행 |
+| Control method | Description | Run |
 |---|---|---|
-| ⌨️ 키보드, 스마트폰 조종 | 키보드로 3D 구르미를 직접 움직이는 시뮬레이터 | [시뮬레이터 실행]([http://jwwoong1.dothome.co.kr/index_gurumi.html](https://gurumi.dothome.co.kr/gurumi_pc_smart.html)) |
-| 🧩 블록코딩 | 블록을 조합하여 구르미의 동작을 프로그래밍하는 시뮬레이터 | [블록코딩 실행]([https://jwwoong1.dothome.co.kr/gurumi_blockly_sim.html](https://gurumi.dothome.co.kr/gurumi_blockly_sim.html)) |
+| ⌨️ Keyboard and smartphone control | Move a 3D Gurumi directly with a keyboard | [Open simulator](https://gurumi.dothome.co.kr/gurumi_pc_smart.html) |
+| 🧩 Block coding | Combine blocks to program the Gurumi's behavior | [Open block coding](https://gurumi.dothome.co.kr/gurumi_blockly_sim.html) |
 
-세 가지 환경을 통해 직접 조종하는 방식부터 프로그램으로 동작을 설계하는 방식까지 실험할 수 있습니다.
-
----
-
-## ✨ 주요 개발 목표
-
-- **3D 시뮬레이션:** 실제 로버를 제작하기 전에 웹에서 주행과 제어 동작을 실험합니다.
-- **다양한 조종 방식:** 키보드, 블록코딩, 스마트폰을 통한 제어 환경을 개발합니다.
-- **실물 로버 제작:** 소형 PCB와 전자 부품을 이용하여 실제로 움직이는 구르미를 제작합니다.
-- **센서 기반 제어:** 자이로 센서의 기울기와 움직임 정보를 이용해 로버의 상태를 파악합니다.
-- **카메라 기반 인식:** 카메라 영상을 이용한 객체 감지와 주변 환경 인식을 구현합니다.
-- **자율주행:** 장애물을 감지하고 회피하며 스스로 이동하는 기능을 개발합니다.
-- **Physical AI:** 센서와 카메라를 통해 환경을 인식하고, 판단한 결과를 실제 로봇의 움직임으로 연결합니다.
+These environments let you experiment with both direct control and program-designed operation.
 
 ---
 
-## 🛠️ 하드웨어 설계
+## ✨ Main Development Goals
 
-구르미의 첫 번째 하드웨어 버전은 작은 크기의 무한궤도형 로버를 목표로 설계하고 있습니다.
+- **3D simulation:** Experiment with driving and control behavior in the web before building the real rover.
+- **Multiple control methods:** Develop keyboard, block-coding, and smartphone control environments.
+- **Physical rover:** Build a real, moving Gurumi using a compact PCB and electronic components.
+- **Sensor-based control:** Use tilt and motion data from a gyroscope sensor to determine the rover's state.
+- **Camera-based recognition:** Use camera images for object detection and environmental awareness.
+- **Autonomous navigation:** Detect and avoid obstacles and move independently.
+- **Physical AI:** Recognize the environment through sensors and a camera, make decisions, and translate them into real robot movement.
 
-현재는 각 부품의 동작을 확인하고 개발 속도를 높이기 위해 모듈을 사용하는 테스트 PCB를 제작하는 단계입니다. 추후 테스트 결과를 바탕으로 회로를 통합하고 소형화하는 방향도 검토할 예정입니다.
+---
 
-### 주요 부품
+## 🛠️ Hardware Design
 
-| 부품 | 용도 |
+The first hardware version is being designed as a small tracked rover.
+
+At present, we are manufacturing a test PCB using modules to verify each component and accelerate development. After testing, we plan to review integrated, smaller-scale circuitry.
+
+### Main Components
+
+| Component | Purpose |
 |---|---|
-| XIAO ESP32-S3 | 로버의 제어 및 센서 데이터 처리 |
-| DRV8833 모터 드라이버 모듈 | 좌우 DC 모터 제어 |
-| MPU6050 (GY-521) | 가속도 및 각속도 측정 |
-| SSD1306 0.96인치 OLED | 구르미의 눈 표정 표시 |
-| 3.7V 500mAh 배터리 | 로버의 전원 공급 |
-| ON/OFF 스위치 | 전원 제어 |
-| DC 기어드 모터 2개 | 좌우 무한궤도 구동 |
+| XIAO ESP32-S3 | Rover control and sensor data processing |
+| DRV8833 motor driver module | Control of the left and right DC motors |
+| MPU6050 (GY-521) | Acceleration and angular velocity measurement |
+| SSD1306 0.96-inch OLED | Display of the Gurumi's facial expressions |
+| 3.7V 500mAh battery | Rover power supply |
+| ON/OFF switch | Power control |
+| Two DC gear motors | Drive the left and right tracks |
+
 <img width="2362" height="1672" alt="SCH_Gurumi_1-P1_2026-10-30" src="https://github.com/user-attachments/assets/65e2acd7-8f10-4385-b708-19e6b658add4" />
 
-※ 위 목록은 현재 계획된 주요 구성입니다. 최종 PCB 및 실물 조립 결과에 따라 세부 구성이 변경될 수 있습니다.
+※ The list above describes the main components currently planned. The final PCB and physical assembly may use different configurations.
 
-### ⚡ 전원 및 제어 구조
+### ⚡ Power and Control Structure
 
-기본 설계는 1셀 3.7V 배터리를 사용하는 구조입니다.
+The basic design uses a single-cell 3.7V battery.
 
-- 배터리 전원을 ESP32-S3와 모터 구동 회로에 공급합니다.
-- DRV8833으로 좌우 모터를 각각 제어합니다.
-- MPU6050에서 기울기와 움직임에 관한 데이터를 읽습니다.
-- OLED와 MPU6050은 I²C 통신을 공유하도록 구성합니다.
-- 모터 구동부와 센서 신호 배선을 분리하여 전기적 노이즈의 영향을 줄이는 것을 고려합니다.
+- Supplies battery power to the ESP32-S3 and motor drive circuit.
+- Uses a DRV8833 to control the left and right motors independently.
+- Reads tilt and motion data from the MPU6050.
+- Shares I²C communication between the OLED and MPU6050.
+- Separates motor wiring from sensor signal wiring to reduce electrical noise.
 
-배터리 전압과 각 모듈의 실제 허용 전압을 확인하면서 전원 회로를 검증할 예정입니다. 특히 모터 구동 시 전압 강하와 순간 전류에 대한 테스트가 필요합니다.
-
----
-
-## 👀 구르미의 얼굴과 센서
-
-구르미는 OLED에 두 눈을 표시하는 방식으로 간단한 얼굴을 구현합니다.
-베터리 상태 표시와 블루투스 연결 표시도 구현합니다.
-ESP32-S3에서 OLED를 제어하고, MPU6050에서 읽은 움직임 정보를 표정 변화와 연결하는 것을 목표로 합니다.
-
-현재 개발 과정에서는 다음 항목을 다루고 있습니다.
-
-- OLED에 둥글고 귀여운 두 눈 표시, 사용자 지정 표정 커스텀.
-- 눈 깜빡임 등 표정 애니메이션
-- MPU6050의 가속도와 각속도 데이터 읽기
-- 로버의 기울기와 충격을 감지하기 위한 데이터 처리
-- 센서 정보에 반응하는 표정과 동작 확장
-
-이 기능은 단순한 장식이 아니라 로봇의 상태를 사용자에게 표현하는 인터페이스로 발전시킬 수 있습니다.
+The power circuit will be verified after checking the battery voltage and the actual voltage ratings of each module. Testing is especially needed for voltage drops and inrush current during motor operation.
 
 ---
 
-## 🌐 웹 기반 3D 시뮬레이션
+## 👀 Gurumi's Face and Sensors
 
-실제 하드웨어를 제작하는 동시에 Three.js 기반의 웹 시뮬레이션 환경을 개발하고 있습니다.
+Gurumi implements a simple face by displaying two eyes on an OLED.
+It will also show the battery status and Bluetooth connection status.
+The ESP32-S3 controls the OLED, and MPU6050 motion data is intended to drive changes in expression.
 
-시뮬레이터는 실제 로버의 제어 방식과 향후 기능을 실험하기 위한 개발 도구입니다.
+The current development process covers the following items:
 
-### 1. 키보드 조종 시뮬레이터
+- Displaying two round, cute eyes on the OLED and supporting custom expressions
+- Eye-blinking and other facial animations
+- Reading acceleration and angular velocity data from the MPU6050
+- Processing data to detect tilt and impacts
+- Extending expressions and behavior based on sensor information
 
-키보드 입력으로 가상의 구르미를 움직이며 주행 동작을 확인할 수 있습니다.
-
-[▶ 키보드, 스마트 시뮬레이터 열기]([http://jwwoong1.dothome.co.kr/index_gurumi.html](https://gurumi.dothome.co.kr/gurumi_pc_smart.html))
-
-### 2. 블록코딩 시뮬레이터
-
-블록을 조합하여 구르미의 동작을 구성하고 프로그래밍하는 환경입니다. 로봇의 동작을 코드로 직접 작성하지 않고도 순차적인 명령과 제어 로직을 실험하는 것을 목표로 합니다.
-
-[▶ 블록코딩 시뮬레이터 열기]([https://jwwoong1.dothome.co.kr/gurumi_blockly_sim.html](https://gurumi.dothome.co.kr/gurumi_blockly_sim.html))
-
-
-### 📷 카메라 미리보기
-
-시뮬레이터에는 향후 카메라 기반 기능을 개발하기 위한 카메라 미리보기 화면도 마련되어 있습니다.
-
-카메라를 이용한 객체 감지, 장애물 회피, 자율주행 등의 기능이 완성되었습니다.
+These features are not merely decorative. They can grow into an interface that communicates the robot's status to the user.
 
 ---
 
-## 🧠 최종 목표: Camera-based Physical AI
+## 🌐 Web-Based 3D Simulation
 
-구르미 프로젝트의 핵심 목표는 로버에 카메라를 설치하고, 카메라 영상과 센서 데이터를 활용하여 주변 환경을 인식하고 스스로 움직이게 만드는 것입니다.
+While building the physical hardware, we are developing a Three.js-based web simulation environment.
 
-### 개발 로드맵
+The simulator is a development tool for experimenting with the real rover's control methods and future features.
 
-- [o] 구르미 프로젝트의 하드웨어 구성 및 PCB 설계 진행
-- [o] 키보드 기반 3D 시뮬레이터 개발
-- [o] 블록코딩 기반 시뮬레이터 개발
-- [o] 스마트폰 기반 시뮬레이터 개발
-- [o] 카메라 기능 확장을 고려한 시뮬레이터 화면 구성
-- [o] 테스트 PCB 제작 및 실물 로버 조립
-- [o] 좌우 모터의 독립 제어 및 주행 테스트
-- [o] MPU6050 센서 데이터와 주행 제어 연동
-- [o] OLED 표정과 로버의 상태 정보 연동
-- [o] 카메라 설치 및 영상 입력 확인
-- [o] 카메라 기반 객체 감지
-- [o] 장애물 감지 및 회피 주행
-- [o] 센서와 카메라를 결합한 자율주행
-- [o] 물리적인 로버와 시뮬레이터의 제어 방식 연계
-- [x] 주변 환경을 인식하고 행동을 결정하는 Physical AI 기능 구현
+### 1. Keyboard-Control Simulator
 
-위 목록은 프로젝트의 개발 목표이며, 체크된 항목은 개발 과정에서 진행한 작업을 의미합니다. 개별 기능의 통합 및 실물 검증은 별도로 진행할 예정입니다.
+Move a virtual Gurumi with keyboard input and check its driving behavior.
 
----
+[▶ Open the keyboard and smartphone simulator](https://gurumi.dothome.co.kr/gurumi_pc_smart.html)
 
-## 🔬 개발 방향
+### 2. Block-Coding Simulator
 
-구르미는 다음과 같은 단계로 발전시키려 합니다.
+This environment combines blocks to construct and program Gurumi's behavior. It aims to let users experiment with sequential commands and control logic without directly writing robot operation code.
 
-**1단계 — 시뮬레이션**
+[▶ Open the block-coding simulator](https://gurumi.dothome.co.kr/gurumi_blockly_sim.html)
 
-웹에서 로버의 움직임과 다양한 조종 방식을 실험합니다.
+### 📷 Camera Preview
 
-**2단계 — 하드웨어**
+The simulator also includes a camera preview for developing camera-based features.
 
-PCB를 제작하고 모터, 센서, OLED를 실제 로버에 연결합니다.
-
-**3단계 — 환경 인식**
-
-카메라를 통해 객체와 장애물을 인식하고, 센서 데이터를 함께 활용합니다.
-
-**4단계 — 자율주행**
-
-인식한 정보를 바탕으로 이동 방향을 결정하고 장애물을 회피합니다.
-
-**5단계 — Physical AI**
-
-가상 시뮬레이션과 실제 로버를 연결하고, 주변 환경을 인식하고 판단하여 행동하는 로봇으로 발전시킵니다.
-
-각 단계에서 하드웨어와 소프트웨어를 함께 검증하면서 기능을 확장할 계획입니다.
+Camera-based object detection, obstacle avoidance, and autonomous navigation are now complete.
 
 ---
 
-## 📸 제작 기록
+## 🧠 Final Goal: Camera-Based Physical AI
 
-실물 제작 과정과 테스트 결과는 프로젝트 진행에 맞춰 이곳에 추가할 예정입니다.
+The core goal of Gurumi is to install a camera on the rover and use camera images and sensor data to recognize the surroundings and move independently.
 
-- [o] PCB 제작 결과
-- [o] 부품 실장 및 배선
-- [o] 구르미 실물 사진
-- [o] 모터 구동 테스트 영상
-- [o] OLED 표정 동작 영상
-- [o] 카메라 인식 및 장애물 회피 테스트
-- [o] 자율주행 테스트 영상
+### Development Roadmap
 
-실물 사진과 테스트 영상은 실제 제작 및 검증이 완료되는 대로 업데이트할 예정입니다.
+- [o] Develop the Gurumi hardware configuration and PCB design
+- [o] Develop a keyboard-based 3D simulator
+- [o] Develop a block-coding-based simulator
+- [o] Develop a smartphone-based simulator
+- [o] Configure the simulator screen for future camera features
+- [o] Manufacture the test PCB and assemble the physical rover
+- [o] Implement independent left/right motor control and driving tests
+- [o] Integrate MPU6050 sensor data with driving control
+- [o] Integrate OLED expressions with rover status
+- [o] Install the camera and verify video input
+- [o] Implement camera-based object detection
+- [o] Implement obstacle detection and avoidance
+- [o] Implement autonomous navigation using sensor and camera data
+- [o] Integrate the control methods of the physical rover and simulator
+- [x] Implement Physical AI that recognizes the environment and decides how to act
+
+The list above describes the project's development goals. Checked items indicate work completed during development. Integration and physical verification of individual features remain ongoing.
 
 ---
 
-## 💻 개발 환경 및 기술
+## 🔬 Development Direction
 
-프로젝트에서 사용하는 주요 기술과 개발 환경은 다음과 같습니다.
+Gurumi is intended to evolve through the following stages:
+
+**Stage 1 — Simulation**
+
+Experiment with rover movement and different control methods in the web.
+
+**Stage 2 — Hardware**
+
+Manufacture the PCB and connect the motors, sensors, and OLED to the real rover.
+
+**Stage 3 — Environmental Recognition**
+
+Recognize objects and obstacles with a camera and use sensor data together.
+
+**Stage 4 — Autonomous Navigation**
+
+Determine the movement direction from the recognized information and avoid obstacles.
+
+**Stage 5 — Physical AI**
+
+Connect the virtual simulator with the real rover so it can recognize and understand its surroundings, make decisions, and act as an intelligent robot.
+
+We plan to verify hardware and software together at each stage and expand the capabilities gradually.
+
+---
+
+## 📸 Build Log
+
+The physical build process and test results will be added here as the project progresses.
+
+- [o] PCB manufacturing results
+- [o] Component assembly and wiring
+- [o] Photos of the physical Gurumi
+- [o] Motor operation test videos
+- [o] OLED expression operation videos
+- [o] Camera recognition and obstacle-avoidance tests
+- [o] Autonomous navigation test videos
+
+Real photos and test videos will be updated when manufacturing and verification are complete.
+
+---
+
+## 💻 Development Environment and Technologies
+
+The main technologies and development environment used by the project are:
 
 - **Hardware:** XIAO ESP32-S3, DRV8833, MPU6050, SSD1306 OLED
 - **Firmware:** Arduino IDE, C/C++
-- **Web Simulation:** HTML, CSS, JavaScript, Three.js
-- **Robot Control:** 키보드, 블록코딩, 스마트폰 터치 인터페이스
-- **PCB Design:** EasyEDA
-- **Development:** Computer Vision, Object Detection, Autonomous Navigation, Physical AI
+- **Web simulation:** HTML, CSS, JavaScript, Three.js
+- **Robot control:** Keyboard, block coding, and smartphone touch interface
+- **PCB design:** EasyEDA
+- **Development:** Computer vision, object detection, autonomous navigation, Physical AI
 
-※ 실제 사용 기술과 라이브러리는 각 소스 코드 및 구현 단계에 따라 달라질 수 있습니다.
+※ The actual technologies and libraries used may vary depending on the source code and implementation stage.
 
 ---
 
-## 🤝 프로젝트에 대하여
+## 🤝 About the Project
 
-구르미는 작은 로버를 직접 설계하고 제작하면서 전자회로, 임베디드 프로그래밍, 3D 시뮬레이션, 로봇 제어, 컴퓨터 비전 및 피지컬 AI를 하나의 프로젝트로 연결하는 실험입니다.
+Gurumi is an experiment that connects electronic circuits, embedded programming, 3D simulation, robot control, computer vision, and Physical AI while personally designing and building a small rover.
 
-하드웨어를 만들고 소프트웨어를 개발하는 과정을 기록하며, 시행착오와 테스트 결과도 프로젝트의 일부로 남기려 합니다.
+We will document the hardware construction and software development process, including trial and error and test results.
 
-아직 완성되지 않은 기능도 많지만, 시뮬레이션에서 시작해 실제로 움직이고 주변 환경을 이해하는 로봇으로 발전시키는 것이 구르미의 목표입니다.
+Although many features are not complete yet, the goal is to begin with simulation and develop it into a robot that moves in the real world and understands its surroundings.
 
-**작은 로버 구르미가 스스로 세상을 인식하고 움직이는 날까지, 개발 과정을 계속 기록합니다.**
-
+**Until the small rover Gurumi can recognize and move through the world on its own, we will continue recording the development process.**
