@@ -184,12 +184,18 @@ We plan to verify hardware and software together at each stage and expand the ca
 The physical build process and test results will be added here as the project progresses.
 
 - [o] PCB manufacturing results
+<img width="1000" height="723" alt="3D_PCB1_1_2026-12-27" src="https://github.com/user-attachments/assets/dc656f8b-9dae-4be3-a739-6fbe253ad236" />
+[Gerber_PCB1_1_2026-12-27.zip](https://github.com/user-attachments/files/36890029/Gerber_PCB1_1_2026-12-27.zip)
 - [o] Component assembly and wiring
 - [o] Photos of the physical Gurumi
+<img width="1000" height="903" alt="20261212_213826 (1)" src="https://github.com/user-attachments/assets/466c37c2-896d-4fbe-b767-1d6ad9ce7b22" />
 - [o] Motor operation test videos
 - [o] OLED expression operation videos
 - [o] Camera recognition and obstacle-avoidance tests
 - [o] Autonomous navigation test videos
+
+https://github.com/user-attachments/assets/a3d4b6d4-af52-44f7-abc0-165a66b082a4
+
 
 Real photos and test videos will be updated when manufacturing and verification are complete.
 
