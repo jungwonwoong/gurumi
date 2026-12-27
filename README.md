@@ -185,6 +185,8 @@ The physical build process and test results will be added here as the project pr
 
 - [o] PCB manufacturing results
 <img width="1000" height="723" alt="3D_PCB1_1_2026-12-27" src="https://github.com/user-attachments/assets/dc656f8b-9dae-4be3-a739-6fbe253ad236" />
+<img width="500" height="533" alt="3D_PCB1_1_2026-12-271" src="https://github.com/user-attachments/assets/aaa05a2a-fdd7-4d3b-be4b-1a69522158b2" />
+
 [Gerber_PCB1_1_2026-12-27.zip](https://github.com/user-attachments/files/36890029/Gerber_PCB1_1_2026-12-27.zip)
 - [o] Component assembly and wiring
 - [o] Photos of the physical Gurumi
