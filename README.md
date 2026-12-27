@@ -4,226 +4,133 @@
 <img width="200" height="191" alt="Gurumi Photo 01" src="https://github.com/user-attachments/assets/2895c997-5587-4319-8e5d-40475935f619" />
 <img width="200" height="191" alt="Gurumi Photo 00" src="https://github.com/user-attachments/assets/7dd6b039-9bf0-4f99-a960-1faf3317d746" />
 
-**A small tracked rover project for simulation, robot control, computer vision, and Physical AI**
+**A tiny tracked classroom robot on a XIAO ESP32-S3 Sense — voice, camera vision, block coding and a 3D simulator**
 
-Gurumi is a small tracked rover project that you build yourself. It combines hardware construction with a web-based 3D simulator. Its goal is to enable step-by-step development of robot control with a keyboard, block coding, or a smartphone, as well as camera-based object recognition and autonomous navigation.
+Gurumi (구루미) is a small tracked rover built for school classes. Its job isn't to be a useful gadget: it's meant to help kids get comfortable with AI. Kids *teach* the robot (their own voice, their own name tag), watch where it fails, and learn that a clear, well-structured instruction gets a better result.
 
-We are currently developing a web simulator and basic hardware design. PCB manufacturing and physical assembly are being prepared. The final goal is to build a **Physical AI rover** that can recognize its surroundings, make decisions, and move independently.
+The physical robot, the Android app and the web simulator work together, so students can start in the browser and move on to the real robot.
 
 ---
 
-## 🚀 Project Overview
+## ✨ What it can do
 
-Gurumi is not just a project for building a robot that moves.
+- **Wake word that only answers its owner** — the Android app records voice samples over BLE (ADPCM), trains a tiny keyword model *on the phone* (MFCC shared by the app and the firmware), and sends the model back to the robot over BLE. Three classes: `gurumi`, `noise`, `unknown`. A friend calling "Gurumi" is trained as `unknown`, so each robot answers only its owner.
+- **Find the owner** — when called, Gurumi spins until the camera sees the student's colored name tag, then stops and smiles on the OLED.
+- **Voice commands** — "go forward two cells", "turn right 10 degrees", "show a heart"… The phone parses the sentence and runs it step by step.
+- **Camera driving** — the robot opens its own Wi-Fi AP and streams frames to the phone. The phone builds a top-view map of the road from a single camera and plans around small obstacles (stop → look → pivot → go).
+- **Grid moves by watching the lines** — on an 80 mm grid mat, "move one cell" and "turn" use the white lines in the camera image instead of wheel timing.
+- **Self-calibration stored on the robot** — turn overshoot, wheel imbalance, camera tilt and offset are learned while driving and saved in the ESP32's NVS, so any phone that connects uses the right values for that robot.
+- **Block coding** — Blockly on the phone drives the real robot; the same style of blocks runs in the 3D simulator.
+- **Simulator & multiplayer** — a Three.js + cannon-es simulator with map editing, plus a multiplayer room over a small Node.js relay.
 
-It connects the rover's hardware, sensors, motor control, 3D simulation, and programming environment in one project. This makes it possible to experiment directly with how the robot moves, recognizes its surroundings, and behaves autonomously.
+---
 
-The project is first being developed as a way to control a virtual Gurumi from a web browser. It will then be connected to real hardware and expanded with intelligent driving features.
+## 🎮 Try it in the browser
 
-### 🎮 Try the Gurumi Simulators
-
-You can control Gurumi through three different web simulators.
-
-| Control method | Description | Run |
+| Simulator | Description | Run |
 |---|---|---|
-| ⌨️ Keyboard and smartphone control | Move a 3D Gurumi directly with a keyboard | [Open simulator](https://gurumi.dothome.co.kr/gurumi_pc_smart.html) |
-| 🧩 Block coding | Combine blocks to program the Gurumi's behavior | [Open block coding](https://gurumi.dothome.co.kr/gurumi_blockly_sim.html) |
+| ⌨️ Keyboard & smartphone control | Drive a 3D Gurumi with the keyboard, or scan the QR code and use your phone as a controller | [Open simulator](https://gurumi.dothome.co.kr/gurumi_pc_smart.html) |
+| 🧩 Block coding | Stage-based courses: stack blocks to reach the finish | [Open block coding](https://gurumi.dothome.co.kr/gurumi_blockly_sim.html) |
 
-These environments let you experiment with both direct control and program-designed operation.
-
----
-
-## ✨ Main Development Goals
-
-- **3D simulation:** Experiment with driving and control behavior in the web before building the real rover.
-- **Multiple control methods:** Develop keyboard, block-coding, and smartphone control environments.
-- **Physical rover:** Build a real, moving Gurumi using a compact PCB and electronic components.
-- **Sensor-based control:** Use tilt and motion data from a gyroscope sensor to determine the rover's state.
-- **Camera-based recognition:** Use camera images for object detection and environmental awareness.
-- **Autonomous navigation:** Detect and avoid obstacles and move independently.
-- **Physical AI:** Recognize the environment through sensors and a camera, make decisions, and translate them into real robot movement.
+The simulator includes a robot-camera preview, so camera blocks (color detection, road following, obstacles) can be tried without hardware.
 
 ---
 
-## 🛠️ Hardware Design
-
-The first hardware version is being designed as a small tracked rover.
-
-At present, we are manufacturing a test PCB using modules to verify each component and accelerate development. After testing, we plan to review integrated, smaller-scale circuitry.
-
-### Main Components
+## 🛠️ Hardware
 
 | Component | Purpose |
 |---|---|
-| XIAO ESP32-S3 | Rover control and sensor data processing |
-| DRV8833 motor driver module | Control of the left and right DC motors |
-| MPU6050 (GY-521) | Acceleration and angular velocity measurement |
-| SSD1306 0.96-inch OLED | Display of the Gurumi's facial expressions |
-| 3.7V 500mAh battery | Rover power supply |
-| ON/OFF switch | Power control |
-| Two DC gear motors | Drive the left and right tracks |
+| Seeed XIAO ESP32-S3 Sense | Main MCU, BLE + Wi-Fi, PDM microphone, OV2640 camera (120° lens) |
+| DRV8833 motor driver | Left / right DC gear motors |
+| Two DC gear motors + rubber O-ring tracks | Tank-style drive, turns in place |
+| MPU6050 (GY-521) | Gyro for turning and heading hold |
+| SSD1306 0.96" OLED (128×64) | Face, emoji, battery and connection status |
+| Buzzer, front LED | Sounds and "headlight" |
+| 3.7 V 500 mAh LiPo + switch | Power (charged through the XIAO's USB-C / VBUS) |
+
+Footprint: about **40 × 50 mm**. The body is 3D-printed.
+
+### Pin map
+
+| XIAO pin | Use |
+|---|---|
+| D0 | Front LED |
+| D6 (GPIO43), D1, D2, D3 | DRV8833 IN1–IN4 |
+| D4 / D5 | I²C SDA / SCL (OLED + MPU6050) |
+| D10 (GPIO9) | Battery voltage (2 × 220 kΩ divider) |
+| D8, D9 | Spare, on the harness connector (servo etc.) |
+| VBUS / GND | Charging contacts for the planned docking station |
 
 <img width="2362" height="1672" alt="SCH_Gurumi_1-P1_2026-10-30" src="https://github.com/user-attachments/assets/65e2acd7-8f10-4385-b708-19e6b658add4" />
 
-※ The list above describes the main components currently planned. The final PCB and physical assembly may use different configurations.
-
-### ⚡ Power and Control Structure
-
-The basic design uses a single-cell 3.7V battery.
-
-- Supplies battery power to the ESP32-S3 and motor drive circuit.
-- Uses a DRV8833 to control the left and right motors independently.
-- Reads tilt and motion data from the MPU6050.
-- Shares I²C communication between the OLED and MPU6050.
-- Separates motor wiring from sensor signal wiring to reduce electrical noise.
-
-The power circuit will be verified after checking the battery voltage and the actual voltage ratings of each module. Testing is especially needed for voltage drops and inrush current during motor operation.
+### Notes from building it
+- The Sense board's SD-card pull-ups interfere with D10, so **J3 is cut and R4–R6 (4.7 kΩ) are removed** for battery sensing.
+- A camera flex cable that is bent repeatedly can fail **only at boot** while video works fine once running — the camera is now mounted fixed and straight ahead.
+- Phone cameras show rolling bands when filming the SSD1306; raising its display clock (`0xD5 → 0xF0`) helps a lot.
+- BLE service discovery took ~12 s on some phones; the app now shows "connected" immediately and does discovery/MTU afterwards.
 
 ---
 
-## 👀 Gurumi's Face and Sensors
+## 📁 Repository
 
-Gurumi implements a simple face by displaying two eyes on an OLED.
-It will also show the battery status and Bluetooth connection status.
-The ESP32-S3 controls the OLED, and MPU6050 motion data is intended to drive changes in expression.
+| Path | Contents |
+|---|---|
+| `arduino/Gurumi_BLE_Audio_Collector.ino` | Main firmware (motors, gyro, OLED, BLE commands, audio, camera AP, keyword spotting, learned-value storage) |
+| `arduino/gurumi_kws.h`, `gurumi_audio_match.h` | Keyword-spotting model runtime and audio features |
+| `arduino/gurumi_cam.cpp/.h` | Camera setup and streaming |
+| `arduino/pitches.h` | Buzzer notes |
 
-The current development process covers the following items:
-
-- Displaying two round, cute eyes on the OLED and supporting custom expressions
-- Eye-blinking and other facial animations
-- Reading acceleration and angular velocity data from the MPU6050
-- Processing data to detect tilt and impacts
-- Extending expressions and behavior based on sensor information
-
-These features are not merely decorative. They can grow into an interface that communicates the robot's status to the user.
+Built with Arduino IDE, ESP32 core 3.3.x.
+The Android app (Kotlin) and the web simulator pages are not in this repository yet.
 
 ---
 
-## 🌐 Web-Based 3D Simulation
+## 🗺️ Roadmap
 
-While building the physical hardware, we are developing a Three.js-based web simulation environment.
-
-The simulator is a development tool for experimenting with the real rover's control methods and future features.
-
-### 1. Keyboard-Control Simulator
-
-Move a virtual Gurumi with keyboard input and check its driving behavior.
-
-[▶ Open the keyboard and smartphone simulator](https://gurumi.dothome.co.kr/gurumi_pc_smart.html)
-
-### 2. Block-Coding Simulator
-
-This environment combines blocks to construct and program Gurumi's behavior. It aims to let users experiment with sequential commands and control logic without directly writing robot operation code.
-
-[▶ Open the block-coding simulator](https://gurumi.dothome.co.kr/gurumi_blockly_sim.html)
-
-### 📷 Camera Preview
-
-The simulator also includes a camera preview for developing camera-based features.
-
-Camera-based object detection, obstacle avoidance, and autonomous navigation are now complete.
-
----
-
-## 🧠 Final Goal: Camera-Based Physical AI
-
-The core goal of Gurumi is to install a camera on the rover and use camera images and sensor data to recognize the surroundings and move independently.
-
-### Development Roadmap
-
-- [x] Develop the Gurumi hardware configuration and PCB design
-- [x] Develop a keyboard-based 3D simulator
-- [x] Develop a block-coding-based simulator
-- [x] Develop a smartphone-based simulator
-- [x] Configure the simulator screen for future camera features
-- [x] Manufacture the test PCB and assemble the physical rover
-- [x] Implement independent left/right motor control and driving tests
-- [x] Integrate MPU6050 sensor data with driving control
-- [x] Integrate OLED expressions with rover status
-- [x] Install the camera and verify video input
-- [x] Implement camera-based object detection
-- [x] Implement obstacle detection and avoidance
-- [x] Implement autonomous navigation using sensor and camera data
-- [x] Integrate the control methods of the physical rover and simulator
-- [ ] Implement Physical AI that recognizes the environment and decides how to act
-
-The list above describes the project's development goals. Checked items indicate work completed during development. Integration and physical verification of individual features remain ongoing.
-
----
-
-## 🔬 Development Direction
-
-Gurumi is intended to evolve through the following stages:
-
-**Stage 1 — Simulation**
-
-Experiment with rover movement and different control methods in the web.
-
-**Stage 2 — Hardware**
-
-Manufacture the PCB and connect the motors, sensors, and OLED to the real rover.
-
-**Stage 3 — Environmental Recognition**
-
-Recognize objects and obstacles with a camera and use sensor data together.
-
-**Stage 4 — Autonomous Navigation**
-
-Determine the movement direction from the recognized information and avoid obstacles.
-
-**Stage 5 — Physical AI**
-
-Connect the virtual simulator with the real rover so it can recognize and understand its surroundings, make decisions, and act as an intelligent robot.
-
-We plan to verify hardware and software together at each stage and expand the capabilities gradually.
+- [x] Hardware design, PCB, and physical assembly
+- [x] Keyboard, smartphone and block-coding simulators
+- [x] Motor control, gyro turning and heading hold
+- [x] OLED face, emoji and status display
+- [x] Voice data collection over BLE and on-phone wake-word training
+- [x] Camera: owner finding, color detection, road following
+- [x] Top-view mapping and obstacle avoidance
+- [x] Grid-cell moves and turns using line detection
+- [x] Per-robot calibration stored on the robot
+- [ ] Auto-docking charging station
+- [ ] Physical AI: controlling Gurumi with a large language model
 
 ---
 
 ## 📸 Build Log
 
-The physical build process and test results will be added here as the project progresses.
+**PCB**
 
-- [x] PCB manufacturing results
 <img width="1000" height="723" alt="3D_PCB1_1_2026-12-27" src="https://github.com/user-attachments/assets/dc656f8b-9dae-4be3-a739-6fbe253ad236" />
 <img width="500" height="533" alt="3D_PCB1_1_2026-12-271" src="https://github.com/user-attachments/assets/aaa05a2a-fdd7-4d3b-be4b-1a69522158b2" />
 
-[Gerber_PCB1_1_2026-12-27.zip](https://github.com/user-attachments/files/36890029/Gerber_PCB1_1_2026-12-27.zip)
-- [x] Component assembly and wiring
-- [x] Photos of the physical Gurumi
+Gerber files: [Gerber_PCB1_1_2026-12-27.zip](https://github.com/user-attachments/files/36890029/Gerber_PCB1_1_2026-12-27.zip)
+
+**The real Gurumi**
+
 <img width="1000" height="903" alt="20261212_213826 (1)" src="https://github.com/user-attachments/assets/466c37c2-896d-4fbe-b767-1d6ad9ce7b22" />
-- [x] Motor operation test videos
-- [x] OLED expression operation videos
-- [x] Camera recognition and obstacle-avoidance tests
-- [x] Autonomous navigation test videos
+
+**Autonomous driving test**
 
 https://github.com/user-attachments/assets/a3d4b6d4-af52-44f7-abc0-165a66b082a4
 
+---
 
-Real photos and test videos will be updated when manufacturing and verification are complete.
+## 🎓 Learning path
+
+1. **Connect** — phone, PC and robot are linked by Bluetooth, Wi-Fi, mic, screen and sensors: they are all one system.
+2. **Owner** — teach Gurumi your voice and your name tag, and retrain it when it gets confused.
+3. **Code** — block coding in the simulator, then on the real robot; later, a single "prompt" block that takes plain sentences.
+4. **AI** — machine learning with your own data, autonomous driving, and finally controlling Gurumi with a large language model.
 
 ---
 
-## 💻 Development Environment and Technologies
+## 🤝 About
 
-The main technologies and development environment used by the project are:
+Gurumi is being built for after-school robotics and AI classes in Korea. Hardware, firmware, app and simulator are all developed together, and the trial-and-error is part of the lesson.
 
-- **Hardware:** XIAO ESP32-S3, DRV8833, MPU6050, SSD1306 OLED
-- **Firmware:** Arduino IDE, C/C++
-- **Web simulation:** HTML, CSS, JavaScript, Three.js
-- **Robot control:** Keyboard, block coding, and smartphone touch interface
-- **PCB design:** EasyEDA
-- **Development:** Computer vision, object detection, autonomous navigation, Physical AI
-
-※ The actual technologies and libraries used may vary depending on the source code and implementation stage.
-
----
-
-## 🤝 About the Project
-
-Gurumi is an experiment that connects electronic circuits, embedded programming, 3D simulation, robot control, computer vision, and Physical AI while personally designing and building a small rover.
-
-We will document the hardware construction and software development process, including trial and error and test results.
-
-Although many features are not complete yet, the goal is to begin with simulation and develop it into a robot that moves in the real world and understands its surroundings.
-
-**Until the small rover Gurumi can recognize and move through the world on its own, we will continue recording the development process.**
+Questions and feedback are welcome — please open an issue.
