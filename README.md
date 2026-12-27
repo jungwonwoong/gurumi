@@ -131,21 +131,21 @@ The core goal of Gurumi is to install a camera on the rover and use camera image
 
 ### Development Roadmap
 
-- [o] Develop the Gurumi hardware configuration and PCB design
-- [o] Develop a keyboard-based 3D simulator
-- [o] Develop a block-coding-based simulator
-- [o] Develop a smartphone-based simulator
-- [o] Configure the simulator screen for future camera features
-- [o] Manufacture the test PCB and assemble the physical rover
-- [o] Implement independent left/right motor control and driving tests
-- [o] Integrate MPU6050 sensor data with driving control
-- [o] Integrate OLED expressions with rover status
-- [o] Install the camera and verify video input
-- [o] Implement camera-based object detection
-- [o] Implement obstacle detection and avoidance
-- [o] Implement autonomous navigation using sensor and camera data
-- [o] Integrate the control methods of the physical rover and simulator
-- [x] Implement Physical AI that recognizes the environment and decides how to act
+- [x] Develop the Gurumi hardware configuration and PCB design
+- [x] Develop a keyboard-based 3D simulator
+- [x] Develop a block-coding-based simulator
+- [x] Develop a smartphone-based simulator
+- [x] Configure the simulator screen for future camera features
+- [x] Manufacture the test PCB and assemble the physical rover
+- [x] Implement independent left/right motor control and driving tests
+- [x] Integrate MPU6050 sensor data with driving control
+- [x] Integrate OLED expressions with rover status
+- [x] Install the camera and verify video input
+- [x] Implement camera-based object detection
+- [x] Implement obstacle detection and avoidance
+- [x] Implement autonomous navigation using sensor and camera data
+- [x] Integrate the control methods of the physical rover and simulator
+- [ ] Implement Physical AI that recognizes the environment and decides how to act
 
 The list above describes the project's development goals. Checked items indicate work completed during development. Integration and physical verification of individual features remain ongoing.
 
@@ -183,18 +183,18 @@ We plan to verify hardware and software together at each stage and expand the ca
 
 The physical build process and test results will be added here as the project progresses.
 
-- [o] PCB manufacturing results
+- [x] PCB manufacturing results
 <img width="1000" height="723" alt="3D_PCB1_1_2026-12-27" src="https://github.com/user-attachments/assets/dc656f8b-9dae-4be3-a739-6fbe253ad236" />
 <img width="500" height="533" alt="3D_PCB1_1_2026-12-271" src="https://github.com/user-attachments/assets/aaa05a2a-fdd7-4d3b-be4b-1a69522158b2" />
 
 [Gerber_PCB1_1_2026-12-27.zip](https://github.com/user-attachments/files/36890029/Gerber_PCB1_1_2026-12-27.zip)
-- [o] Component assembly and wiring
-- [o] Photos of the physical Gurumi
+- [x] Component assembly and wiring
+- [x] Photos of the physical Gurumi
 <img width="1000" height="903" alt="20261212_213826 (1)" src="https://github.com/user-attachments/assets/466c37c2-896d-4fbe-b767-1d6ad9ce7b22" />
-- [o] Motor operation test videos
-- [o] OLED expression operation videos
-- [o] Camera recognition and obstacle-avoidance tests
-- [o] Autonomous navigation test videos
+- [x] Motor operation test videos
+- [x] OLED expression operation videos
+- [x] Camera recognition and obstacle-avoidance tests
+- [x] Autonomous navigation test videos
 
 https://github.com/user-attachments/assets/a3d4b6d4-af52-44f7-abc0-165a66b082a4
 
